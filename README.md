@@ -69,12 +69,10 @@ Mac/Linux'ta 2. adım: `source venv/bin/activate`
 python calistir.py
 ```
 
-Bütün adımları sırayla çalıştırır (yaklaşık 10 saniye), sonunda uyarı raporunu ve başarı
-tablosunu ekrana yazar. Her adımın kendi çıktısını da görmek için:
+Bütün adımları sırayla çalıştırır ve her adımın çıktısını ekrana yazar.
 
-```cmd
-python calistir.py --ayrintili
-```
+> Komutlar **proje klasörünün içindeyken** çalıştırılmalıdır; kodlar dosyaları
+> `data/...` ve `reports/...` gibi proje klasörüne göre yollarla okur.
 
 ### Adım adım
 
@@ -132,9 +130,8 @@ log-anomali-tespiti/
 | `reports/oznitelik_dagilimi_*.png` | oznitelik_grafikleri.py | Normal ve saldırgan IP'lerin öznitelik dağılımları |
 | `reports/kural_eslesme_raporu.csv` | rules.py | Kurala uyan IP'ler ve eşleşen kurallar |
 | **`reports/uyari_raporu.csv`** | detector.py | **Her IP için etiket, anomali skoru ve neden** |
-| `reports/sonuc_tablosu.csv` | evaluate.py | 6 deney x 3 yapılandırmanın metrikleri |
-| `reports/hata_incelemesi.csv` | evaluate.py | Her yanlış alarm ve kaçırılan saldırı |
-| `reports/*.png` | evaluate.py | Karmaşıklık matrisleri, karşılaştırma ve skor grafikleri |
+| `reports/sonuc_tablosu.csv` | evaluate.py | 6 deney x 3 yapılandırmanın metrikleri, yanlış alarm ve kaçırılan IP'ler |
+| `reports/yapilandirma_karsilastirmasi.png` | evaluate.py | Üç yapılandırmanın Precision / Recall / F1 grafiği |
 
 ---
 
@@ -146,8 +143,9 @@ Modelin ayarları `src/detector.py` dosyasının başındadır:
 |---|---|---|
 | `PENCERE_DK` | 1 | Hangi öznitelik tablosu kullanılır (1 veya 5 dakika) |
 | `CONTAMINATION` | 0.01 | Pencerelerin yüzde kaçı anomali sayılır (%1) |
-| `AGAC_SAYISI` | 100 | Isolation Forest'taki ağaç sayısı |
-| `RASTGELE_TOHUM` | 42 | Her çalıştırmada aynı sonuç çıkması için |
+
+Isolation Forest 100 ağaçla (`n_estimators=100`) ve her çalıştırmada aynı sonucu
+vermesi için `random_state=42` ile kurulur.
 
 ---
 
